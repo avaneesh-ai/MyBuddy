@@ -1,0 +1,2 @@
+# MyBuddy
+Personal AI assistant 
