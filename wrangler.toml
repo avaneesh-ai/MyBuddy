@@ -1,0 +1,33 @@
+# Only needed if you deploy with the Wrangler command line or "Workers Builds" from GitHub.
+# If you paste worker.js into the Cloudflare dashboard instead, add the same bindings there.
+name = "my-buddy-ai"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[ai]
+binding = "AI"                      # powers Image Studio
+
+[[kv_namespaces]]
+binding = "COUNTERS"                # counts messages and images per day
+id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
+
+[vars]
+# Daily limits. Advanced is "unlimited" with a fair-use cap.
+FREE_DAILY = "30"
+FREE_IMAGES = "0"
+PRO_DAILY = "150"
+PRO_IMAGES = "10"
+ADV_DAILY = "2000"
+ADV_IMAGES = "50"
+
+# Which store sells your license keys: "lemonsqueezy" or "gumroad"
+LICENSE_PROVIDER = "lemonsqueezy"
+LS_PRO_VARIANT_ID = ""
+LS_ADV_VARIANT_ID = ""
+GUMROAD_PRO_PRODUCT_ID = ""
+GUMROAD_ADV_PRODUCT_ID = ""
+
+# Your site, so other websites cannot use your Worker. Example: https://yourname.github.io
+ALLOWED_ORIGIN = ""
+
+# SECRET (never put it in this file). Add with:  npx wrangler secret put GROQ_API_KEY
