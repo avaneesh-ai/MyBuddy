@@ -79,6 +79,7 @@ When a subscription ends or is refunded, the license stops working on the next c
 - Buy your own Pro product (stores offer test modes), paste the key on **Plans**, and check that the plan changes and images work.
 
 ## Good to know
+- **Visitors can use their own AI key.** On the **Settings** page they can pick Groq, xAI Grok, Claude, OpenAI or Ollama and paste a key. Their key stays in their own browser, and if it fails the app falls back to your Worker. Using their own key skips your plan limits.
 - **Accounts are stored in each person's browser only.** There is no shared user database, so signing up on a new device means a new account. Paid plans follow the license key, not the account.
 - **Email verification** needs EmailJS values in `OWNER.email`. Without them the app shows the code on screen (test mode). Mobile numbers are format-checked only.
 - **Counters are approximate.** Cloudflare KV can lag by a few seconds, so a very fast user may squeeze one extra message past a limit.
